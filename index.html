@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Material Location Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="head">
+        <div>
+          <p class="title">Material Location Scanner</p>
+          <p class="sub">Use a handheld scanner device (barcode or QR). If not found, search the material.</p>
+        </div>
+        <div class="pill" id="statsPill" aria-live="polite">Loading…</div>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="label">Scan input (always active)</div>
+          <input id="scanInput" class="mono" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Scan now…" />
+          <div class="hint">Supports long GS1 QR strings by extracting the GTIN (AI 01) automatically.</div>
+        </div>
+
+        <div class="suggestWrap">
+          <div class="label">Search material (fallback)</div>
+          <input id="searchInput" type="search" autocomplete="off" spellcheck="false" placeholder="Type material number or description…" />
+          <div id="dropdown" class="dropdown" role="listbox" aria-label="Search results" hidden></div>
+          <div class="hint">Pick from the dropdown — details show instantly.</div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="resultCard">
+        <div class="grid2">
+          <div class="kv"><div class="k">Material</div><div class="v mono" id="rMaterial">—</div></div>
+          <div class="kv"><div class="k">Zone</div><div class="v mono" id="rZone">—</div></div>
+          <div class="kv"><div class="k">Bin</div><div class="v mono" id="rBin">—</div></div>
+          <div class="kv" style="grid-column: 1 / -1;"><div class="k">Description</div><div class="v" id="rDesc">—</div></div>
+        </div>
+      </div>
+
+      <div class="status" id="status">Ready.</div>
+
+      <div class="footer">White theme • Mobile responsive • Always-on scanning</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
